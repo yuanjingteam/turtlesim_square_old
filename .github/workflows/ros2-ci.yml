@@ -15,7 +15,20 @@ jobs:
         with:
           required-ros-distributions: humble
 
-      - uses: ros-tooling/action-ros-ci@v0.3
-        with:
-          package-name: turtlesim_square
-          target-ros2-distro: humble
+      - name: Install dependencies
+        run: |
+          sudo rosdep init || true
+          rosdep update --rosdistro humble
+          source /opt/ros/humble/setup.bash
+          rosdep install --from-paths src --ignore-src -r -y
+
+      - name: Build
+        run: |
+          source /opt/ros/humble/setup.bash
+          colcon build --symlink-install --packages-up-to turtlesim_square
+
+      - name: Test
+        run: |
+          source /opt/ros/humble/setup.bash
+          source install/setup.bash
+          python3 -m pytest src/turtlesim_square/test -q

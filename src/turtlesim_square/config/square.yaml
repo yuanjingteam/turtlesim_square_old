@@ -1,0 +1,5 @@
+square_drawer:
+  ros__parameters:
+    side_length: 2.0
+    linear_speed: 1.0
+    angular_speed: 1.0

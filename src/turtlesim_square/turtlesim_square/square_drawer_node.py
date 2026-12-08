@@ -50,6 +50,8 @@ def main(args=None):
     try:
         rclpy.spin(node)
     finally:
+        stop = Twist()
+        node.publisher.publish(stop)
         node.destroy_node()
         rclpy.shutdown()
 

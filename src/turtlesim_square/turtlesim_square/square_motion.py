@@ -9,7 +9,10 @@ def normalize_angle(angle: float) -> float:
 class SquareMotion:
     """Four straight segments and four quarter turns."""
 
-    def __init__(self, side_length, linear_speed, angular_speed, distance_tolerance=0.04, angle_tolerance=0.03):
+    def __init__(
+        self, side_length, linear_speed, angular_speed,
+        distance_tolerance=0.04, angle_tolerance=0.03,
+    ):
         self.side_length = side_length
         self.linear_speed = linear_speed
         self.angular_speed = angular_speed

@@ -27,3 +27,13 @@ colcon test-result --verbose
 ```
 
 分支、提交与 PR 规则见 CONTRIBUTING.md。
+## 干净环境验证
+
+在只装了 ROS 2 Humble 的容器里从零执行：
+
+```bash
+rosdep install --from-paths src --ignore-src -r -y
+colcon build --symlink-install
+colcon test --packages-select turtlesim_square
+colcon test-result --verbose
+```

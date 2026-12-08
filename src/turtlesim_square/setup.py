@@ -17,4 +17,9 @@ setup(
     ],
     install_requires=["setuptools"],
     zip_safe=True,
+    entry_points={
+        "console_scripts": [
+            "square_drawer = turtlesim_square.square_drawer_node:main",
+        ],
+    },
 )

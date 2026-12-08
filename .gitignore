@@ -1,0 +1,5 @@
+*.py[cod]
+.venv/
+.vscode/
+.idea/
+*.db3

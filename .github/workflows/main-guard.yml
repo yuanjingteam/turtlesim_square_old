@@ -1,0 +1,21 @@
+name: Main Push Guard
+
+on:
+  push:
+    branches: [main]
+
+jobs:
+  no-direct-push:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Commit must come from a pull request
+        run: |
+          set -euo pipefail
+          subject=$(git log -1 --pretty=%s)
+          if ! echo "$subject" | grep -Eq '\(#[0-9]+\)$'; then
+            echo "::error::禁止直推 main：本次提交 $subject 不是 PR 合并提交"
+            exit 1
+          fi
+          echo "ok: $subject"
